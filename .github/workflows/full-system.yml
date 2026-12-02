@@ -140,7 +140,7 @@ jobs:
           token: ${{ secrets.T2_HARNESS_TOKEN || github.token }}
           path: harness/
 
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@658bec7f448631fbaa3f28d3a2e5708390e0c4c1 # v0.51.0
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
         with:
           java-version: '21'
           packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
@@ -183,7 +183,7 @@ jobs:
           token: ${{ secrets.T2_HARNESS_TOKEN || github.token }}
           path: harness/
 
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@658bec7f448631fbaa3f28d3a2e5708390e0c4c1 # v0.51.0
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
         with:
           java-version: '21'
           packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
@@ -233,7 +233,7 @@ jobs:
           token: ${{ secrets.T2_HARNESS_TOKEN || github.token }}
           path: harness/
 
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@658bec7f448631fbaa3f28d3a2e5708390e0c4c1 # v0.51.0
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@44af6285162c11ae9e9ed0cba70ad1507886b347 # v0.51.2
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           require-package-proxy: true
