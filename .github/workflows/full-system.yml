@@ -238,13 +238,17 @@ jobs:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
           require-package-proxy: true
 
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: harness/package.json
+
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
           node-version: '20'
 
       - name: Install harness dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
         working-directory: harness/
 
       - name: rerun-policy
