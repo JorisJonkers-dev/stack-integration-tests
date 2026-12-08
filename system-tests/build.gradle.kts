@@ -18,7 +18,7 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-junit-jupiter:2.0.5")
     testImplementation("dev.turingcomplete:kotlin-onetimepassword:3.0.0")
     testImplementation("commons-codec:commons-codec:1.22.0")
-    testRuntimeOnly("org.postgresql:postgresql:42.7.11")
+    testRuntimeOnly("org.postgresql:postgresql:42.7.12")
     testImplementation("com.microsoft.playwright:playwright:1.60.0")
 }
 
