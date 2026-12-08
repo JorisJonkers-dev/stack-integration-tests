@@ -6,6 +6,6 @@ The repo's agent contract is [CLAUDE.md](CLAUDE.md); the estate-wide conventions
 
 ## Build and test
 
-- Deploy harness unit tests: `npm ci` then `npm test`
+- Deploy harness unit tests: `pnpm install --frozen-lockfile` then `npm test`
 - System tests, with `IMAGE_TAGS` set to pinned image refs: `./gradlew :system-tests:testNonPlaywright :system-tests:testPlaywright`
 - The suite lives under `system-tests`; the harness scripts under `deploy-harness`.
