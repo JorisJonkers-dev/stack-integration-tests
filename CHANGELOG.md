@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.5](https://github.com/JorisJonkers-dev/stack-integration-tests/compare/v0.5.4...v0.5.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependency org.postgresql:postgresql to v42.7.12 [security] ([#60](https://github.com/JorisJonkers-dev/stack-integration-tests/issues/60)) ([d8cbc18](https://github.com/JorisJonkers-dev/stack-integration-tests/commit/d8cbc18e30b537fe5c3e899e007a83180c42834f))
+
 ## [0.5.4](https://github.com/JorisJonkers-dev/stack-integration-tests/compare/v0.5.3...v0.5.4) (2026-11-20)
 
 
