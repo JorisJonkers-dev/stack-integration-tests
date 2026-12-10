@@ -143,8 +143,6 @@ jobs:
       - uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1
         with:
           java-version: '21'
-          packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          require-package-proxy: true
 
       # Correction #22: download candidate-lock.json from artifact (RUNNER_TEMP does not persist)
       - name: Download candidate lock
@@ -186,8 +184,6 @@ jobs:
       - uses: JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1
         with:
           java-version: '21'
-          packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          require-package-proxy: true
 
       # Correction #22: download candidate-lock.json from artifact
       - name: Download candidate lock
@@ -232,11 +228,6 @@ jobs:
           repository: JorisJonkers-dev/stack-integration-tests
           token: ${{ secrets.T2_HARNESS_TOKEN || github.token }}
           path: harness/
-
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          require-package-proxy: true
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
