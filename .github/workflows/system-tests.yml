@@ -41,10 +41,8 @@ jobs:
       test-gradle-args: >-
         :system-tests:testNonPlaywright
         -Dtest.image-tags='${{ inputs.image-tags }}'
-      require-package-proxy: true
     secrets:
       packages-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   playwright-1:
     name: Playwright System Tests 1/4
@@ -57,10 +55,8 @@ jobs:
         -Dtest.image-tags='${{ inputs.image-tags }}'
         -Dtest.shard.index=1
         -Dtest.shard.count=4
-      require-package-proxy: true
     secrets:
       packages-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   playwright-2:
     name: Playwright System Tests 2/4
@@ -73,10 +69,8 @@ jobs:
         -Dtest.image-tags='${{ inputs.image-tags }}'
         -Dtest.shard.index=2
         -Dtest.shard.count=4
-      require-package-proxy: true
     secrets:
       packages-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   playwright-3:
     name: Playwright System Tests 3/4
@@ -89,10 +83,8 @@ jobs:
         -Dtest.image-tags='${{ inputs.image-tags }}'
         -Dtest.shard.index=3
         -Dtest.shard.count=4
-      require-package-proxy: true
     secrets:
       packages-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   playwright-4:
     name: Playwright System Tests 4/4
@@ -105,10 +97,8 @@ jobs:
         -Dtest.image-tags='${{ inputs.image-tags }}'
         -Dtest.shard.index=4
         -Dtest.shard.count=4
-      require-package-proxy: true
     secrets:
       packages-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   pipeline-complete:
     name: Pipeline Complete
