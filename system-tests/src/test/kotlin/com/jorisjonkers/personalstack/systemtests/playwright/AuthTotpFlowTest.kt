@@ -29,7 +29,12 @@ class AuthTotpFlowTest : PlaywrightTestBase() {
 
         // Extract secret from the page (shown in <code> or <details>)
         page.locator("details summary").click()
-        val secret = page.locator("code").textContent().trim()
+        val secret =
+            page
+                .locator("code")
+                .textContent()
+                .orEmpty()
+                .trim()
 
         val code = generateTotpCode(secret)
         page.locator("#totp-code").fill(code)

@@ -92,7 +92,12 @@ class AuthRegistrationFlowTest : PlaywrightTestBase() {
         page.navigate("$AUTH_UI_URL/confirm-email?token=invalid-token-12345")
 
         page.waitForTimeout(5000.0)
-        val bodyText = page.locator("body").textContent().lowercase()
+        val bodyText =
+            page
+                .locator("body")
+                .textContent()
+                .orEmpty()
+                .lowercase()
         org.assertj.core.api.Assertions
             .assertThat(bodyText)
             .satisfiesAnyOf(

@@ -396,7 +396,12 @@ class MainSiteServiceLaunchTest : PlaywrightTestBase() {
         )
         page.waitForSelector("canvas", Page.WaitForSelectorOptions().setTimeout(MAX_PLAYWRIGHT_TIMEOUT_MS))
         page.locator("details summary").click()
-        val secret = page.locator("code").textContent().trim()
+        val secret =
+            page
+                .locator("code")
+                .textContent()
+                .orEmpty()
+                .trim()
         submitTotpCode(secret)
 
         waitForMainSite()
