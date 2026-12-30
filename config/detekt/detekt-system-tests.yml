@@ -1,0 +1,14 @@
+# Per-module detekt overrides, layered on top of detekt.yml (last file wins).
+#
+# system-tests/build.gradle.kts adds this file for :system-tests only, so the
+# shared configuration above still applies to every other module.
+#
+# Why ExplicitCollectionElementAccessMethod is off here: the system tests drive
+# HTTP endpoints through RestAssured, whose get/post/put/delete/patch/head are
+# request methods on RequestSpecification/Response, not collection element
+# access or insert methods. The rule reports every one of those calls and
+# rewriting them with the indexed access operator would not even compile, so
+# the rule is plainly wrong for this module's tests.
+style:
+  ExplicitCollectionElementAccessMethod:
+    active: false

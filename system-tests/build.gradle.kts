@@ -8,6 +8,20 @@ plugins {
     alias(libs.plugins.jorisjonkers.test.logging)
 }
 
+// Layered on top of the shared config/detekt/detekt.yml (the last config file
+// wins): the system tests drive HTTP endpoints through RestAssured, whose
+// get/post/put/delete are request methods, not collection element access or
+// insert methods, so ExplicitCollectionElementAccessMethod reports every one
+// of them and is switched off for this module's tests only.
+detekt {
+    config.setFrom(
+        files(
+            "$rootDir/config/detekt/detekt.yml",
+            "$rootDir/config/detekt/detekt-system-tests.yml",
+        ),
+    )
+}
+
 dependencies {
     testImplementation(libs.kotlin.commons.system.test.harness)
     testImplementation("io.rest-assured:rest-assured:6.0.0")
