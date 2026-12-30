@@ -8,18 +8,13 @@ plugins {
     alias(libs.plugins.jorisjonkers.test.logging)
 }
 
-// Layered on top of the shared config/detekt/detekt.yml (the last config file
-// wins): the system tests drive HTTP endpoints through RestAssured, whose
-// get/post/put/delete are request methods, not collection element access or
-// insert methods, so ExplicitCollectionElementAccessMethod reports every one
-// of them and is switched off for this module's tests only.
-detekt {
-    config.setFrom(
-        files(
-            "$rootDir/config/detekt/detekt.yml",
-            "$rootDir/config/detekt/detekt-system-tests.yml",
-        ),
-    )
+// The system tests drive HTTP endpoints through RestAssured, whose get/post/put/delete are requests and no access to a
+// collection, so ExplicitCollectionElementAccessMethod reports every one of them. It is off for this module only.
+// The convention plugin sets the shared configuration after the evaluation, so the second file joins it after that.
+afterEvaluate {
+    detekt {
+        config.from(rootProject.file("config/detekt/detekt-system-tests.yml"))
+    }
 }
 
 dependencies {
