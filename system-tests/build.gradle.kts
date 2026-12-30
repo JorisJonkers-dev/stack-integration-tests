@@ -8,6 +8,15 @@ plugins {
     alias(libs.plugins.jorisjonkers.test.logging)
 }
 
+// The system tests drive HTTP endpoints through RestAssured, whose get/post/put/delete are requests and no access to a
+// collection, so ExplicitCollectionElementAccessMethod reports every one of them. It is off for this module only.
+// The convention plugin sets the shared configuration after the evaluation, so the second file joins it after that.
+afterEvaluate {
+    detekt {
+        config.from(rootProject.file("config/detekt/detekt-system-tests.yml"))
+    }
+}
+
 dependencies {
     testImplementation(libs.kotlin.commons.system.test.harness)
     testImplementation("io.rest-assured:rest-assured:6.3.0")

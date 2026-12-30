@@ -50,7 +50,15 @@ class ConfigTest {
 
     @Test
     fun `defaults safety and poll settings when the config omits them`() {
-        val config = parse("targets:\n  hindsight:\n    baseUrl: http://localhost:8888\n    bank: eval-bank\n")
+        val config =
+            parse(
+                """
+                targets:
+                  hindsight:
+                    baseUrl: http://localhost:8888
+                    bank: eval-bank
+                """.trimIndent(),
+            )
         assertThat(config.safety.allowedBankPrefix).isEqualTo("eval-")
         assertThat(config.availabilityPoll.intervalMs).isEqualTo(AvailabilityPollConfig.DEFAULT_INTERVAL_MS)
     }
@@ -65,7 +73,13 @@ class ConfigTest {
     @Test
     fun `rejects a hindsight target missing its bank`() {
         assertThatThrownBy {
-            parse("targets:\n  hindsight:\n    baseUrl: http://localhost:8888\n")
+            parse(
+                """
+                targets:
+                  hindsight:
+                    baseUrl: http://localhost:8888
+                """.trimIndent(),
+            )
         }.isInstanceOf(ConfigError::class.java).hasMessageContaining("bank")
     }
 

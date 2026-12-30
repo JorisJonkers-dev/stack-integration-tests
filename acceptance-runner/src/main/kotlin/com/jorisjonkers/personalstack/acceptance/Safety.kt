@@ -27,9 +27,9 @@ fun assertSeedableIdentifier(
 ) {
     if (!value.startsWith(allowedPrefix)) {
         throw ProductionTargetGuardError(
-            "refusing to seed $kind \"$value\": it must start with \"$allowedPrefix\" " +
-                "(for example \"$allowedPrefix$kind-2026-09-15\"); this guard exists so the runner " +
-                "can never write fixtures into a production bank or project",
+            """refusing to seed $kind "$value": it must start with "$allowedPrefix" """ +
+                """(for example "$allowedPrefix$kind-2026-09-15"); this guard exists so the runner """ +
+                """can never write fixtures into a production bank or project""",
         )
     }
 }
